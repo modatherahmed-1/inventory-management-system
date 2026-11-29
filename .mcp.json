@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/modather/.config/herd-lite/bin/php",
+                "/home/modather/inventory-management-system/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

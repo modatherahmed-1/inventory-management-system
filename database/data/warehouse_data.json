@@ -1,0 +1,150 @@
+{
+    "categories": [
+        {
+            "name": "أجهزة إلكترونية ولابتوب"
+        },
+        {
+            "name": "مستلزمات شبكات"
+        },
+        {
+            "name": "أدوات مكتبية وأحبار"
+        },
+        {
+            "name": "شاشات وملحقات عرض"
+        }
+    ],
+    "suppliers": [
+        {
+            "name": "شركة النور للتوريدات التقنية",
+            "email": "info@alnoor-tech.com",
+            "phone": "01011223344",
+            "address": "القاهرة - مدينة نصر - شارع عباس العقاد"
+        },
+        {
+            "name": "مؤسسة الدلتا للإلكترونيات",
+            "email": "sales@delta-elec.com",
+            "phone": "01122334455",
+            "address": "المنوفية - شبين الكوم - شارع الجلاء"
+        },
+        {
+            "name": "المتحدة للشبكات والأنظمة",
+            "email": "contact@united-net.com",
+            "phone": "01233445566",
+            "address": "الجيزة - المهندسين - شارع جامعة الدول"
+        }
+    ],
+    "customers": [
+        {
+            "name": "شركة المستقبل للبرمجيات",
+            "email": "procurement@future-soft.com",
+            "phone": "01099887766",
+            "address": "القاهرة - المعادي"
+        },
+        {
+            "name": "مكتب الإبداع الهندسي",
+            "email": "office@ibdaa-eng.com",
+            "phone": "01188776655",
+            "address": "المنوفية - منوف"
+        },
+        {
+            "name": "أكاديمية الرواد للتدريب",
+            "email": "admin@rowad-academy.com",
+            "phone": "01577665544",
+            "address": "طنطا - شارع البحر"
+        }
+    ],
+    "products": [
+        {
+            "category": "أجهزة إلكترونية ولابتوب",
+            "name": "لابتوب Dell Latitude 5540",
+            "sku": "PRD-1001",
+            "purchase_price": 28000,
+            "selling_price": 32500,
+            "current_stock": 15,
+            "minimum_stock": 5,
+            "description": "معالج Core i7 الجيل الثالث عشر - رام 16 جيجا - هارد 512 SSD"
+        },
+        {
+            "category": "أجهزة إلكترونية ولابتوب",
+            "name": "ماوس لاسلكي Logitech MX Master 3S",
+            "sku": "PRD-1002",
+            "purchase_price": 3200,
+            "selling_price": 3900,
+            "current_stock": 3,
+            "minimum_stock": 5,
+            "description": "ماوس احترافي متعدد الأجهزة (رصيد منخفض للتجربة)"
+        },
+        {
+            "category": "مستلزمات شبكات",
+            "name": "سويتش Cisco 24 Port Gigabit",
+            "sku": "PRD-2001",
+            "purchase_price": 8500,
+            "selling_price": 10200,
+            "current_stock": 8,
+            "minimum_stock": 3,
+            "description": "سويتش شبكات 24 بورت جيجابت للمكاتب والشركات"
+        },
+        {
+            "category": "مستلزمات شبكات",
+            "name": "لفة كابل شبكة Cat6 بطول 305 متر",
+            "sku": "PRD-2002",
+            "purchase_price": 2400,
+            "selling_price": 2950,
+            "current_stock": 2,
+            "minimum_stock": 4,
+            "description": "كابل نحاس صافي مقاوم للتشويش (رصيد منخفض للتجربة)"
+        },
+        {
+            "category": "أدوات مكتبية وأحبار",
+            "name": "طابعة ليزر HP LaserJet Pro",
+            "sku": "PRD-3001",
+            "purchase_price": 9000,
+            "selling_price": 10800,
+            "current_stock": 10,
+            "minimum_stock": 2,
+            "description": "طابعة ليزر أبيض وأسود سريعة تدعم الطباعة عبر الشبكة"
+        },
+        {
+            "category": "شاشات وملحقات عرض",
+            "name": "شاشة Samsung 27 بوصة IPS",
+            "sku": "PRD-4001",
+            "purchase_price": 6200,
+            "selling_price": 7400,
+            "current_stock": 12,
+            "minimum_stock": 4,
+            "description": "دقة FHD ومعدل تحديث 75Hz"
+        }
+    ],
+    "stock_movements": [
+        {
+            "product_sku": "PRD-1001",
+            "type": "in",
+            "quantity": 15,
+            "notes": "توريد رصيد افتتاحي من شركة النور"
+        },
+        {
+            "product_sku": "PRD-1002",
+            "type": "in",
+            "quantity": 8,
+            "notes": "توريد دفعة ماوسات"
+        },
+        {
+            "product_sku": "PRD-1002",
+            "type": "out",
+            "quantity": 5,
+            "notes": "صرف طلبية لشركة المستقبل للبرمجيات"
+        },
+        {
+            "product_sku": "PRD-2001",
+            "type": "in",
+            "quantity": 8,
+            "notes": "توريد سويتشات من المتحدة للشبكات"
+        },
+        {
+            "product_sku": "PRD-4001",
+            "type": "in",
+            "quantity": 12,
+            "notes": "رصيد شاشات بالمخزن الرئيسي"
+        }
+    ]
+}

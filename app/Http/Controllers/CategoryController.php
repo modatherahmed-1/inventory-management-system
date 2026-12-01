@@ -51,6 +51,21 @@ class CategoryController extends Controller
     return redirect()->route('categories.index')->with('success', 'تم تحديث التصنيف بنجاح.');
 }
 
+public function archived()
+{
+    $categories = Category::onlyTrashed()->latest()->paginate(10);
+
+    return view('categories.archived', compact('categories'));
+}
+
+public function restore(string $id)
+{
+    $category = Category::onlyTrashed()->findOrFail($id);
+    $category->restore();
+
+    return redirect()->route('categories.archived')->with('success', 'تم استرجاع التصنيف بنجاح.');
+}
+
     public function destroy(string $id)
     {
         $category = Category::findOrFail($id);

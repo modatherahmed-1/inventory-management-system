@@ -77,4 +77,22 @@ class CustomerController extends Controller
 
         return redirect()->route('customers.index')->with('success', 'تم حذف العميل بنجاح.');
     }
+
+    public function archived()
+    {
+        $customers = Customer::onlyTrashed()->latest()->paginate(10);
+
+        return view('customers.archived', compact('customers'));
+    }
+
+
+    public function restore(string $id)
+    {
+        $customer = Customer::onlyTrashed()->findOrFail($id);
+
+        $customer->restore();
+
+        return redirect()->route('customers.archived')
+            ->with('success', 'تم استرجاع العميل بنجاح.');
+    }
 }

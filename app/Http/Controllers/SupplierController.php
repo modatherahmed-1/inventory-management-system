@@ -77,4 +77,18 @@ class SupplierController extends Controller
 
         return redirect()->route('suppliers.index')->with('success', 'تم حذف المورد بنجاح.');
     }
+     public function archived()
+    {
+        $suppliers = Supplier::onlyTrashed()->latest()->paginate(10);
+
+        return view('suppliers.archived', compact('suppliers'));
+    }
+
+    public function restore(string $id)
+    {
+        $supplier = Supplier::onlyTrashed()->findOrFail($id);
+        $supplier->restore();
+
+        return redirect()->route('suppliers.archived')->with('success', 'تم استرجاع المورد بنجاح.');
+    }
 }

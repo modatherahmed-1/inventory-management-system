@@ -18,9 +18,8 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
  
-
-            $table->uuid('supplier_id');
-            $table->foreign('supplier_id')->references('id')->on('suppliers')->cascadeOnDelete();
+           $table->uuid('supplier_id');
+            $table->foreign('supplier_id')->references('id')->on('suppliers')->restrictOnDelete();
 
           $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 

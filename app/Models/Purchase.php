@@ -18,14 +18,14 @@ class Purchase extends Model
     protected $fillable = [
        'total_amount',
        'status',
+       'supplier_id',
+       'user_id',
     ];
     
     protected $dates = [
         'created_at',
         'updated_at',
         'deleted_at',
-        'supplier_id',
-        'user_id',
     ];
 
     protected function casts()

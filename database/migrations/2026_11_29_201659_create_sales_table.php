@@ -19,8 +19,9 @@ return new class extends Migration
             $table->softDeletes();
 
 
-              $table->uuid('customer_id');
-            $table->foreign('customer_id')->references('id')->on('customers')->cascadeOnDelete();
+              $table->uuid('customer_id')->nullable();
+
+            $table->foreign('customer_id')->references('id')->on('customers')->nullOnDelete();
 
 
            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();

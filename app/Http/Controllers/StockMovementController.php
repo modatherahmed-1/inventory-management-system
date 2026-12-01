@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\StockMovement;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class StockMovementController extends Controller
 {
@@ -17,7 +18,7 @@ class StockMovementController extends Controller
     {
         $stock_movements = StockMovement::latest()->paginate(10);
 
-        return view('stock_movements.index', compact('stock_movements'));
+        return view('stock-movements.index', compact('stock_movements'));
     }
 
     /**
@@ -27,39 +28,40 @@ class StockMovementController extends Controller
     {
         $products = Product::orderBy('name')->get();
 
-        return view('stock_movements.create', compact('products'));
+        return view('stock-movements.create', compact('products'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreStockMovementRequest $request)
+   public function store(StoreStockMovementRequest $request)
 {
     $validated = $request->validated();
 
-    $product = Product::findOrFail($validated['product_id']);
+    DB::transaction(function () use ($validated) {
 
-    if ($validated['type'] === 'out' && $validated['quantity'] > $product->current_stock) {
-        return back()
-            ->withInput()
-            ->withErrors(['quantity' => 'العدد في المخزن غير كافي، المتاح حالياً: ' . $product->current_stock]);
-    }
+        $product = Product::whereKey($validated['product_id'])->lockForUpdate()->firstOrFail();
 
-    DB::transaction(function () use ($validated, $product) {
-        $validated['user_id'] = auth()->id();
+        $quantity = $validated['quantity'];
 
-        StockMovement::create($validated);
+       if ($validated['type'] === 'out' && $quantity > $product->current_stock) {
+    throw ValidationException::withMessages([
+        'quantity' => 'العدد في المخزن غير كافي، المتاح حالياً: ' . $product->current_stock,
+    ]);
+}
 
-        if ($validated['type'] === 'in') {
-            $product->increment('current_stock', $validated['quantity']);
-        } elseif ($validated['type'] === 'out') {
-            $product->decrement('current_stock', $validated['quantity']);
-        }
+if ($validated['type'] === 'in') {
+    $product->increment('current_stock', $quantity);
+} elseif ($validated['type'] === 'out') {
+    $product->decrement('current_stock', $quantity);
+}
+
+$validated['user_id'] = auth()->id();
+
+StockMovement::create($validated);
     });
 
-    return redirect()
-        ->route('stock_movements.index')
-        ->with('success', 'تم إضافة حركة المخزون بنجاح.');
+    return redirect()->route('stock-movements.index')->with('success', 'تم إضافة حركة المخزون بنجاح.');
 }
     /**
      * Display the specified resource.
@@ -68,7 +70,7 @@ class StockMovementController extends Controller
     {
         $stock_movement = StockMovement::findOrFail($id);
 
-        return view('stock_movements.show', compact('stock_movement'));
+        return view('stock-movements.show', compact('stock_movement'));
     }
 
     /**
@@ -79,7 +81,7 @@ class StockMovementController extends Controller
         $stock_movement = StockMovement::findOrFail($id);
         $products = Product::orderBy('name')->get();
 
-        return view('stock_movements.edit', compact('stock_movement', 'products'));
+        return view('stock-movements.edit', compact('stockmovement', 'products'));
     }
 
     /**
@@ -100,7 +102,7 @@ class StockMovementController extends Controller
 
         $stock_movement->update($validated);
 
-        return redirect()->route('stock_movements.index')->with('success', 'تم تحديث العملية بنجاح.');
+        return redirect()->route('stock-movements.index')->with('success', 'تم تحديث العملية بنجاح.');
     }
 
     /**
@@ -111,6 +113,6 @@ class StockMovementController extends Controller
         $stock_movement = StockMovement::findOrFail($id);
         $stock_movement->delete();
 
-        return redirect()->route('stock_movements.index')->with('success', 'تم حذف العملية بنجاح.');
+        return redirect()->route('stock-movements.index')->with('success', 'تم حذف العملية بنجاح.');
     }
 }

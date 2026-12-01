@@ -27,15 +27,36 @@
                     <x-input-error :messages="$errors->get('email')" />
                 </div>
 
-                <div>
-                    <x-input-label for="password" value="كلمة المرور" />
-                    <x-text-input id="password"
-                                  type="password"
-                                  name="password"
-                                  required
-                                  placeholder="••••••••" />
-                    <x-input-error :messages="$errors->get('password')" />
-                </div>
+<div>
+    <x-input-label for="password" value="كلمة المرور" />
+
+    <div class="relative mt-1">
+        <x-text-input id="password"
+                      class="pl-10"
+                      type="password"
+                      name="password"
+                      required
+                      autocomplete="current-password"
+                      placeholder="••••••••" />
+
+        <button type="button"
+                onclick="togglePasswordVisibility('password', this)"
+                tabindex="-1"
+                aria-label="إظهار أو إخفاء كلمة المرور"
+                class="absolute inset-y-0 left-0 z-10 flex cursor-pointer items-center pl-3 text-neutral-400 transition hover:text-white focus:outline-none">
+            <svg class="eye-open h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12z" />
+                <circle cx="12" cy="12" r="3" />
+            </svg>
+
+            <svg class="eye-closed hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.587a2 2 0 002.828 2.826M9.363 5.365A9.466 9.466 0 0112 5c6 0 9.75 7 9.75 7a16.86 16.86 0 01-3.168 4.192M6.228 6.228C3.922 7.87 2.25 12 2.25 12s3.75 7 9.75 7c1.61 0 3.076-.378 4.382-1.018" />
+            </svg>
+        </button>
+    </div>
+
+    <x-input-error :messages="$errors->get('password')" />
+</div>
 
                 <div class="flex items-center justify-between text-sm">
                     <label class="flex cursor-pointer items-center gap-2 text-neutral-300">

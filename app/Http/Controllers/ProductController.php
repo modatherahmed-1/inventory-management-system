@@ -13,7 +13,7 @@ class ProductController extends Controller
     {
         $products = Product::with('category')->latest()->paginate(10);
 
-        return view('products.index', compact('products'));
+       return view('products.index', compact('products'));
     }
 
     public function create()
@@ -27,9 +27,7 @@ class ProductController extends Controller
 {
     Product::create($request->validated());
 
-    return redirect()
-        ->route('products.index')
-        ->with('success', 'تم إضافة المنتج بنجاح.');
+    return redirect()->route('products.index')->with('success', 'تم إضافة المنتج بنجاح.');
 }
 
     public function show(string $id)  
@@ -53,16 +51,29 @@ class ProductController extends Controller
     $product = Product::findOrFail($id);
     $product->update($request->validated());
 
-    return redirect()
-        ->route('products.index')
-        ->with('success', 'تم تحديث المنتج بنجاح.');
+    return redirect()->route('products.index')->with('success', 'تم تحديث المنتج بنجاح.');
 }
 
     public function destroy(string $id)
-    {
-        $product = Product::findOrFail($id);
-        $product->delete();
+{
+    $product = Product::findOrFail($id);
+    $product->delete();
 
-        return redirect()->route('products.index')->with('success', 'تم حذف المنتج بنجاح.');
+    return redirect()->route('products.index')->with('success', 'تم أرشفة المنتج بنجاح.');
+}
+
+    public function archived()
+    {
+        $products = Product::onlyTrashed()->with('category')->latest()->paginate(10);
+
+        return view('products.archived', compact('products'));
+    }
+
+    public function restore(string $id)
+    {
+        $product = Product::onlyTrashed()->findOrFail($id);
+        $product->restore();
+
+        return redirect()->route('products.index')->with('success', 'تم استعادة المنتج بنجاح.');
     }
 }

@@ -11,6 +11,7 @@
         <p class="mt-2 text-sm text-neutral-400">إدارة ومتابعة منتجات المخزن.</p>
     </div>
 
+    @if(auth()->user()->role === 'admin')
     <div class="flex flex-wrap items-center gap-3">
 
         <a href="{{ route('products.archived') }}"
@@ -24,6 +25,7 @@
         </a>
 
     </div>
+    @endif
 </div>
 
 <div class="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950">
@@ -43,7 +45,9 @@
                     <th class="px-6 py-4">سعر الشراء</th>
                     <th class="px-6 py-4">سعر البيع</th>
                     <th class="px-6 py-4">المخزون</th>
+                    @if(auth()->user()->role === 'admin')
                     <th class="px-6 py-4">الإجراءات</th>
+                    @endif
                 </tr>
             </thead>
 
@@ -84,8 +88,9 @@
                                 </span>
                             @endif
                         </td>
-
-                        <td class="px-6 py-4">
+                                   @if(auth()->user()->role === 'admin')
+                                                
+                                   <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
 
                                 <a href="{{ route('products.show', $product->id) }}"
@@ -114,6 +119,8 @@
 
                             </div>
                         </td>
+                                    @endif
+                        
 
                     </tr>
 

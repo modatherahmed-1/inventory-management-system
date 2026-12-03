@@ -33,7 +33,11 @@ class CustomerController extends Controller
 {
     Customer::create($request->validated());
 
+   if (auth()->user()->role === 'admin') {
+
     return redirect()->route('customers.index')->with('success', 'تم إضافة العميل بنجاح.');
+}
+   return redirect()->route('dashboard')->with('success', 'تم إضافة العميل بنجاح.');
 }
 
     /**

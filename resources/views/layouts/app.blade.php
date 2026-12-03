@@ -32,117 +32,178 @@
                     <span>إدارة المخزن</span>
                 </a>
 
-                @auth
-                    <div class="hidden items-center gap-1 md:flex">
+          @auth
+    <div class="hidden items-center gap-1 md:flex">
 
-                        {{-- Dashboard --}}
-                        <a href="{{ route('dashboard') }}"
-                           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                            لوحة التحكم
-                        </a>
+        {{-- Dashboard: Admin & Employee --}}
+        <a href="{{ route('dashboard') }}"
+           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+            لوحة التحكم
+        </a>
 
-                        {{-- Categories --}}
-                        <a href="{{ route('categories.index') }}"
-                           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('categories.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                            التصنيفات
-                        </a>
+        {{-- Products: Admin & Employee --}}
+        <a href="{{ route('products.index') }}"
+           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('products.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+            المنتجات
+        </a>
 
-                        {{-- Products --}}
-                        <a href="{{ route('products.index') }}"
-                           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('products.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                            المنتجات
-                        </a>
+        {{-- Inventory: Admin & Employee --}}
+        <a href="{{ route('inventory.index') }}"
+           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('inventory.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+            المخزون
+        </a>
 
-                        {{-- Suppliers --}}
-                        <a href="{{ route('suppliers.index') }}"
-                           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('suppliers.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                            الموردون
-                        </a>
+        {{-- Admin Only --}}
+        @if(auth()->user()->role === 'admin')
 
-                        {{-- Customers --}}
-                        <a href="{{ route('customers.index') }}"
-                           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('customers.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                            العملاء
-                        </a>
+            <a href="{{ route('categories.index') }}"
+               class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('categories.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                التصنيفات
+            </a>
 
-                            <a href="{{ route('inventory.index') }}"
-                            class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('inventory.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                                المخزون
-                            </a>
+            <a href="{{ route('suppliers.index') }}"
+               class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('suppliers.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                الموردون
+            </a>
 
-                        {{-- Stock Movements --}}
-                        <a href="{{ route('stock-movements.index') }}"
-                           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('stock-movements.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                           حركات المخزون
-                        </a>
+            <a href="{{ route('customers.index') }}"
+               class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('customers.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                العملاء
+            </a>
 
-                         <a href="{{ route('inventory.index') }}"
-                            class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('purchases.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                               المشتريات
-                            </a>
+            <a href="{{ route('purchases.index') }}"
+               class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('purchases.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                المشتريات
+            </a>
 
-                             <a href="{{ route('inventory.index') }}"
-                            class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('sales.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                                المبيعات
-                            </a>
+        @endif
 
-                    </div>
-                @endauth
+        {{-- Sales: Admin & Employee --}}
+        <a href="{{ route('sales.index') }}"
+           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('sales.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+            المبيعات
+        </a>
+
+        {{-- Stock Movements: Admin & Employee --}}
+        <a href="{{ route('stock-movements.index') }}"
+           class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('stock-movements.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+            حركات المخزون
+        </a>
+
+    </div>
+@endauth
 
             </div>
 
             <div class="flex items-center gap-3">
 
-                @auth
-                    <x-dropdown align="left" width="48">
+             @auth
+    <x-dropdown align="left" width="48">
 
-                        <x-slot name="trigger">
-                            <button type="button"
-                                    class="inline-flex items-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 px-3.5 py-2 text-sm font-medium text-neutral-200 transition hover:border-neutral-700 hover:bg-neutral-900">
+        <x-slot name="trigger">
+            <button type="button"
+                    class="group inline-flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 transition duration-200 hover:border-neutral-700 hover:bg-neutral-900">
 
-                                <span>{{ auth()->user()->name }}</span>
+                {{-- User Icon --}}
+                <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-500/20 bg-indigo-500/10 text-indigo-400 transition group-hover:bg-indigo-500/20">
 
-                                <span class="rounded-md bg-neutral-900 px-2 py-0.5 text-xs text-neutral-400">
-                                    {{ auth()->user()->role ?? 'employee' }}
-                                </span>
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="h-5 w-5"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="1.7">
 
-                            </button>
-                        </x-slot>
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
 
-                        <x-slot name="content">
+                    </svg>
 
-                            <div class="border-b border-neutral-800 px-4 py-2 text-xs text-neutral-400">
-                                {{ auth()->user()->email }}
-                            </div>
+                </div>
 
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
+                {{-- User Information --}}
+                <div class="flex flex-col items-start gap-0.5">
 
-                                <x-dropdown-link :href="route('logout')"
-                                                 onclick="event.preventDefault(); this.closest('form').submit();"
-                                                 class="text-rose-400 hover:text-rose-300">
-                                    تسجيل الخروج
-                                </x-dropdown-link>
-                            </form>
+                    <span class="text-sm font-bold text-white">
+                        {{ auth()->user()->name }}
+                    </span>
 
-                        </x-slot>
+                    <span class="text-[11px] font-medium text-neutral-500">
+                        {{ auth()->user()->role === 'admin' ? 'مدير النظام' : 'موظف' }}
+                    </span>
 
-                    </x-dropdown>
+                </div>
 
-                @else
+                {{-- Dropdown Arrow --}}
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="h-4 w-4 text-neutral-500 transition group-hover:text-white"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor"
+                     stroke-width="2">
 
-                    <a href="{{ route('login') }}"
-                       class="rounded-xl border border-neutral-800 bg-neutral-950 px-4 py-2 text-sm font-medium text-neutral-200 transition hover:border-neutral-700 hover:bg-neutral-900">
-                        تسجيل الدخول
-                    </a>
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="m19 9-7 7-7-7" />
 
-                    <a href="{{ route('register') }}">
-                        <x-primary-button class="py-2 text-xs">
-                            إنشاء حساب
-                        </x-primary-button>
-                    </a>
+                </svg>
 
-                @endauth
+            </button>
+        </x-slot>
+
+        <x-slot name="content">
+
+            {{-- User Details --}}
+            <div class="border-b border-neutral-800 px-4 py-3">
+
+                <p class="text-sm font-bold text-white">
+                    {{ auth()->user()->name }}
+                </p>
+
+                <p class="mt-1 text-xs text-neutral-500">
+                    {{ auth()->user()->email }}
+                </p>
+
+                <span class="mt-2 inline-flex rounded-md bg-indigo-500/10 px-2 py-1 text-[11px] font-semibold text-indigo-400">
+                    {{ auth()->user()->role === 'admin' ? 'مدير النظام' : 'موظف' }}
+                </span>
+
+            </div>
+
+            {{-- Logout --}}
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <x-dropdown-link
+                    :href="route('logout')"
+                    onclick="event.preventDefault(); this.closest('form').submit();"
+                    class="text-rose-400 transition hover:bg-rose-500/10 hover:text-rose-300">
+
+                    تسجيل الخروج
+
+                </x-dropdown-link>
+
+            </form>
+
+        </x-slot>
+
+    </x-dropdown>
+
+@else
+
+    <a href="{{ route('login') }}"
+       class="rounded-xl border border-neutral-800 bg-neutral-950 px-4 py-2 text-sm font-medium text-neutral-200 transition hover:border-neutral-700 hover:bg-neutral-900">
+        تسجيل الدخول
+    </a>
+
+    <a href="{{ route('register') }}">
+        <x-primary-button class="py-2 text-xs">
+            إنشاء حساب
+        </x-primary-button>
+    </a>
+
+@endauth
 
             </div>
         </div>

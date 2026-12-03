@@ -87,10 +87,17 @@
                 حفظ العميل
             </button>
 
-            <a href="{{ route('customers.index') }}"
+            @if (auth()->user()->role == 'admin')
+             <a href="{{ route('customers.index') }}"
                class="rounded-xl border border-neutral-700 bg-neutral-900 px-6 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-800">
                 إلغاء
             </a>
+            @else
+             <a href="{{ route('dashboard') }}"
+               class="rounded-xl border border-neutral-700 bg-neutral-900 px-6 py-3 text-sm font-bold text-neutral-300 transition hover:bg-neutral-800">
+                إلغاء
+            </a>
+           @endif
 
         </div>
 

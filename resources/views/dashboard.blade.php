@@ -278,33 +278,51 @@
                 </div>
             </div>
 
-            {{-- Quick Actions --}}
-            <div class="rounded-2xl border border-neutral-900 bg-neutral-950 p-6 lg:col-span-6">
-                <h2 class="text-lg font-bold text-white">إجراءات سريعة</h2>
-                <p class="mt-0.5 text-sm text-neutral-400">اختصارات سريعة للعمليات اليومية في المخزن</p>
+           {{-- Quick Actions --}}
+<div class="rounded-2xl border border-neutral-900 bg-neutral-950 p-6 lg:col-span-6">
 
-                <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('products.create') ? route('products.create') : '#' }}"
-                       class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
-                        <span>+ إضافة منتج</span>
-                    </a>
+    <h2 class="text-lg font-bold text-white">إجراءات سريعة</h2>
+          
+    <p class="mt-0.5 text-sm text-neutral-400">
+        اختصارات سريعة للعمليات اليومية في المخزن
+    </p>
 
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('sales.create') ? route('sales.create') : (\Illuminate\Support\Facades\Route::has('stock-movements.create') ? route('stock-movements.create', ['type' => 'sale']) : '#') }}"
-                       class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
-                        <span>+ عملية بيع جديدة</span>
-                    </a>
+    <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
 
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('purchases.create') ? route('purchases.create') : (\Illuminate\Support\Facades\Route::has('stock-movements.create') ? route('stock-movements.create', ['type' => 'purchase']) : '#') }}"
-                       class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
-                        <span>+ عملية شراء جديدة</span>
-                    </a>
+     @if (auth()->user()->role == 'admin')
+        {{-- Add Product --}}
+        <a href="{{ route('products.create') }}"
+           class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
+            <span>+ إضافة منتج</span>
+        </a>
 
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('suppliers.create') ? route('suppliers.create') : '#' }}"
-                       class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
-                        <span>+ إضافة مورد</span>
-                    </a>
-                </div>
-            </div>
+        {{-- New Purchase --}}
+        <a href="{{ route('purchases.create') }}"
+           class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
+            <span>+ عملية شراء جديدة</span>
+        </a>
+
+        {{-- Add Supplier --}}
+        <a href="{{ route('suppliers.create') }}"
+           class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
+            <span>+ إضافة مورد</span>
+        </a>
+          @endif
+
+          {{-- New Sale --}}
+        <a href="{{ route('sales.create') }}"
+           class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
+            <span>+ عملية بيع جديدة</span>
+        </a>
+
+    {{-- New Customer --}}
+        <a href="{{ route('customers.create') }}"
+           class="flex items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3 text-sm font-semibold text-white transition hover:border-neutral-700 hover:bg-neutral-900">
+            <span>+ إضافة عميل</span>
+        </a>
+
+    </div>
+</div>
         </div>
     </div>
 @endsection

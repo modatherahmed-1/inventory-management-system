@@ -26,7 +26,15 @@
                     </a>
                     <a href="{{ route('stock-movements.index') }}"
                        class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('stock-movements.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-                        المخزون والمشتريات والمبيعات
+                       حركات المخزون
+                    </a>
+                     <a href="{{ route('stock-movements.index') }}"
+                       class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('purchases*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                        المشتريات
+                    </a>
+                     <a href="{{ route('stock-movements.index') }}"
+                       class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('sales.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                        المبيعات
                     </a>
                 </div>
             @endauth

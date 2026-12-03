@@ -15,9 +15,7 @@ class StorePurchaseRequest extends FormRequest
     {
         return [
             'supplier_id'             => ['required', 'uuid', 'exists:suppliers,id'],
-
             'products'                => ['required', 'array', 'min:1'],
-
             'products.*.product_id'   => ['required', 'uuid', 'exists:products,id'],
             'products.*.quantity'     => ['required', 'integer', 'min:1'],
             'products.*.unit_price'   => ['required', 'numeric', 'min:0.01'],

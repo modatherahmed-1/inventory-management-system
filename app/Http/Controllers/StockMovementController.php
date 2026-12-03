@@ -40,26 +40,29 @@ class StockMovementController extends Controller
 
     DB::transaction(function () use ($validated) {
 
-        $product = Product::whereKey($validated['product_id'])->lockForUpdate()->firstOrFail();
+        $product = Product::whereKey($validated['product_id'])
+        ->lockForUpdate()
+        ->firstOrFail();
 
         $quantity = $validated['quantity'];
 
        if ($validated['type'] === 'out' && $quantity > $product->current_stock) {
-    throw ValidationException::withMessages([
-        'quantity' => 'العدد في المخزن غير كافي، المتاح حالياً: ' . $product->current_stock,
+       throw ValidationException::withMessages([
+        'quantity' => 'العدد في المخزن غير كافي، المتاح حالياً: ' . $product->current_stock,  // Rollback
     ]);
 }
 
 if ($validated['type'] === 'in') {
     $product->increment('current_stock', $quantity);
-} elseif ($validated['type'] === 'out') {
+} 
+elseif ($validated['type'] === 'out') {
     $product->decrement('current_stock', $quantity);
 }
 
 $validated['user_id'] = auth()->id();
 
 StockMovement::create($validated);
-    });
+});
 
     return redirect()->route('stock-movements.index')->with('success', 'تم إضافة حركة المخزون بنجاح.');
 }

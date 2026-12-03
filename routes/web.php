@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SupplierController;
@@ -56,6 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/customers/{id}/restore', [CustomerController::class, 'restore'])->name('customers.restore');
     Route::resource('customers', CustomerController::class);
 
+    Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
     Route::resource('stock-movements', StockMovementController::class)->only(['index','create','store','show',]);
 
 });

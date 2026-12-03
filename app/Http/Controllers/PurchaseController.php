@@ -35,7 +35,7 @@ class PurchaseController extends Controller
 
             $purchase = Purchase::create([
                 'supplier_id' => $validated['supplier_id'],
-                'user_id' => auth()->id(),
+                'user_id' => auth()->id(), // Record of the person who made the purchase
                 'total_amount' => 0,
                 'status' => 'completed',
             ]);
@@ -44,8 +44,8 @@ class PurchaseController extends Controller
 
             foreach ($validated['products'] as $item) {
 
-                $product = Product::whereKey($item['product_id'])
-                    ->lockForUpdate()
+                $product = Product::whereKey($item['product_id']) // Search For Primary key
+                    ->lockForUpdate() // Pessimistic Lock 
                     ->firstOrFail();
 
                 $subtotal = $item['quantity'] * $item['unit_price'];

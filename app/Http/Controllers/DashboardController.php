@@ -42,6 +42,7 @@ class DashboardController extends Controller
         $weeklySales = [];
         $weeklyRevenue = 0;
 
+        // Chart 
         for ($i = 6; $i >= 0; $i--) {
 
             $day = Carbon::today()->subDays($i);   // طرح عدد الايام من  تاريخ اليوم 
@@ -57,19 +58,22 @@ class DashboardController extends Controller
         }
 
         // 6. Recent Transactions
-        $sales = Sale::with('customer')->latest()
+        $sales = Sale::with('customer')->latest()   // Eager Loading.
             ->take(3)
             ->get()
             ->map(function ($sale) {
                 return [
-                    'title' => 'بيع #' . $sale->id,
+                    'title' => 'بيع #' . $sale->id, 
                     'subtitle' => $sale->customer?->name ?? 'عميل نقدي',
                     'amount' => (float) $sale->total_amount,
                     'created_at' => $sale->created_at,
                 ];
             });
 
-        $purchases = Purchase::with('supplier')->latest()->take(3)->get()->map(function ($purchase) {
+        $purchases = Purchase::with('supplier')->latest()
+        ->take(3)
+        ->get()
+        ->map(function ($purchase) {
                 return [
                     'title' => 'شراء #' . $purchase->id,
                     'subtitle' => $purchase->supplier?->name ?? 'مورد',
@@ -78,7 +82,9 @@ class DashboardController extends Controller
                 ];
             });
 
-        $recentTransactions = $sales->concat($purchases)->sortByDesc('created_at')->take(4)
+        $recentTransactions = $sales->concat($purchases)
+        ->sortByDesc('created_at')  // From newest to oldest
+        ->take(4)
         ->values();
 
         // 7. Return Dashboard View

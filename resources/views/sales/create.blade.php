@@ -121,15 +121,9 @@
                             </label>
 
                             <input type="number"
-                                   name="products[{{ $index }}][unit_price]"
-                                   min="0.01"
-                                   step="0.01"
                                    value="{{ $item['unit_price'] ?? '' }}"
+                                   readonly
                                    class="price-input w-full rounded-xl border border-neutral-700 bg-neutral-950 px-4 py-3 text-white focus:border-indigo-500 focus:outline-none">
-
-                            @error("products.$index.unit_price")
-                                <p class="mt-2 text-sm text-rose-400">{{ $message }}</p>
-                            @enderror
                         </div>
 
                     </div>
@@ -231,12 +225,6 @@
 
         row.className = 'product-row rounded-xl border border-neutral-800 bg-black p-4';
 
-        const options = products.map(product => `
-            <option value="${product.id}" data-price="${product.price}">
-                ${product.name} (${product.sku})
-            </option>
-        `).join('');
-
         row.innerHTML = `
             <div class="grid gap-4 md:grid-cols-3">
 
@@ -249,7 +237,6 @@
                             class="product-select w-full rounded-xl border border-neutral-700 bg-neutral-950 px-4 py-3 text-white focus:border-indigo-500 focus:outline-none">
 
                         <option value="">اختر المنتج</option>
-                        ${options}
 
                     </select>
                 </div>
@@ -272,10 +259,8 @@
                     </label>
 
                     <input type="number"
-                           name="products[${index}][unit_price]"
-                           min="0.01"
-                           step="0.01"
                            value=""
+                           readonly
                            class="price-input w-full rounded-xl border border-neutral-700 bg-neutral-950 px-4 py-3 text-white focus:border-indigo-500 focus:outline-none">
                 </div>
 
@@ -295,6 +280,18 @@
 
             </div>
         `;
+
+        const productSelect = row.querySelector('.product-select');
+
+        products.forEach(product => {
+            const option = document.createElement('option');
+
+            option.value = product.id;
+            option.dataset.price = product.price;
+            option.textContent = `${product.name} (${product.sku})`;
+
+            productSelect.appendChild(option);
+        });
 
         container.appendChild(row);
     }
@@ -338,10 +335,7 @@
     });
 
     container.addEventListener('input', event => {
-        if (
-            event.target.classList.contains('quantity-input') ||
-            event.target.classList.contains('price-input')
-        ) {
+        if (event.target.classList.contains('quantity-input')) {
             calculateTotals();
         }
     });

@@ -6,6 +6,8 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\StockMovement;
+use DB;
 
 class ProductController extends Controller
 {
@@ -23,11 +25,31 @@ class ProductController extends Controller
         return view('products.create', compact('categories'));
     }
 
-    public function store(StoreProductRequest $request)
+   public function store(StoreProductRequest $request)
 {
-    Product::create($request->validated());
+    $validated = $request->validated();
 
-    return redirect()->route('products.index')->with('success', 'تم إضافة المنتج بنجاح.');
+    DB::transaction(function () use ($validated) {
+
+        $product = Product::create($validated);
+
+        if ($product->current_stock > 0) {
+            StockMovement::create([
+                'product_id' => $product->id,
+                'user_id' => auth()->id(),
+                'type' => 'in',
+                'quantity' => $product->current_stock,
+                'reference_type' => 'opening_balance',
+                'reference_id' => null,
+                'notes' => 'رصيد افتتاحي عند إضافة المنتج.',
+            ]);
+        }
+
+    });
+
+    return redirect()
+        ->route('products.index')
+        ->with('success', 'تم إضافة المنتج بنجاح.');
 }
 
     public function show(string $id)  

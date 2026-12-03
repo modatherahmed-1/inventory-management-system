@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'إنشاء فاتورة شراء')
@@ -195,7 +196,7 @@
             'sku' => $product->sku,
             'price' => $product->purchase_price,
         ];
-    })->values(); // ترتيب عناصر الكلوليكشن رقميا من الصفر
+    })->values();
 @endphp
 
 <script>
@@ -225,17 +226,11 @@
         grandTotal.textContent = total.toFixed(2);
     }
 
-    // Create a new product row
+    // Create a new product row safely
     function createProductRow(index) {
         const row = document.createElement('div');
 
         row.className = 'product-row rounded-xl border border-neutral-800 bg-black p-4';
-
-        const options = products.map(product => `
-            <option value="${product.id}" data-price="${product.price}">
-                ${product.name} (${product.sku})
-            </option>
-        `).join('');
 
         row.innerHTML = `
             <div class="grid gap-4 md:grid-cols-3">
@@ -249,7 +244,6 @@
                             class="product-select w-full rounded-xl border border-neutral-700 bg-neutral-950 px-4 py-3 text-white focus:border-indigo-500 focus:outline-none">
 
                         <option value="">اختر المنتج</option>
-                        ${options}
 
                     </select>
                 </div>
@@ -295,6 +289,18 @@
 
             </div>
         `;
+
+        const productSelect = row.querySelector('.product-select');
+
+        products.forEach(product => {
+            const option = document.createElement('option');
+
+            option.value = product.id;
+            option.dataset.price = product.price;
+            option.textContent = `${product.name} (${product.sku})`;
+
+            productSelect.appendChild(option);
+        });
 
         container.appendChild(row);
     }

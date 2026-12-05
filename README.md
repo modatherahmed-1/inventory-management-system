@@ -166,3 +166,18 @@ routes/
 **Modather Ahmed**
 
 GitHub: [@modatherahmed-1](https://github.com/modatherahmed-1)
+
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### Products
+![Products](screenshots/Products.png)
+
+### Sales Invoices
+![Sales Invoices](screenshots/Sales.png)
+
+### Stock Movement History
+![Stock Movement History](screenshots/Stock-movement.png)

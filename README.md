@@ -1,58 +1,168 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Inventory Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based inventory management application built with Laravel. It helps warehouse teams manage products, monitor stock levels, record purchases and sales, and track every stock movement.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Authentication & roles:** login, registration, logout, and role-based access for warehouse managers (admins) and employees.
+- **Dashboard:** overview of products, stock status, today's sales and purchases, weekly sales, and recent transactions.
+- **Product & category management:** manage products and categories, including archive and restore workflows.
+- **Inventory monitoring:** search and filter products by availability, low-stock status, and out-of-stock status.
+- **Purchases:** record supplier purchases, purchase items, and automatically increase product stock.
+- **Sales:** create customer sales, calculate invoice totals, and automatically deduct stock.
+- **Stock movement history:** view stock-in and stock-out records linked to their source transactions.
+- **Customer & supplier management:** maintain customer and supplier records.
+- **Data integrity:** database transactions and row-level locking protect stock updates during concurrent sales.
+- **Validation & authorization:** Form Request validation and role middleware protect application actions.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+
+- Laravel 13
+- MariaDB / MySQL
+- Blade
+- Tailwind CSS 4
+- Alpine.js
+- Vite
+- Docker (used to run the database locally during development)
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.3 or later with the required Laravel extensions
+- Composer
+- Node.js and npm
+- MariaDB or MySQL
+- Git
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Installation
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clone the repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/modatherahmed-1/inventory-management-system.git
+cd inventory-management-system
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install dependencies
 
-## Contributing
+```bash
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configure the environment
 
-## Code of Conduct
+Create your local environment file:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+Generate the application key:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+### 4. Create a database
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Create a MariaDB/MySQL database named `inventory`, then configure the database values in your `.env` file:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inventory
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Update the username and password to match your own database configuration.
+
+> The repository does not include a Docker Compose configuration. You can use a local MariaDB/MySQL installation or run the database in your own Docker container.
+
+### 5. Run migrations and seed sample data
+
+```bash
+php artisan migrate --seed
+```
+
+The seeder creates sample warehouse data and a demo administrator account:
+
+- **Email:** `admin@warehouse.com`
+- **Password:** `12345678`
+
+These credentials are for local development/demo purposes only. Change the password immediately and do not use the seeded credentials in a production environment.
+
+### 6. Build frontend assets
+
+```bash
+npm run build
+```
+
+For frontend development with Vite, use:
+
+```bash
+npm run dev
+```
+
+### 7. Start the Laravel development server
+
+```bash
+php artisan serve
+```
+
+Open [http://localhost:8000](http://localhost:8000) in your browser.
+
+## Roles
+
+| Role | Access |
+| --- | --- |
+| Warehouse Manager (Admin) | Manage products, categories, suppliers, customers, and purchases; access administrative actions and the full inventory workflow. |
+| Employee | Access day-to-day inventory operations, view products and stock movements, create sales, and add customers. |
+
+New users who register through the application are assigned the employee role by default.
+
+## Important Inventory Workflow
+
+- Recording a purchase creates a purchase invoice and its items, increases the related products' stock, and records stock-in movements.
+- Recording a sale creates a sales invoice and its items, decreases product stock, and records stock-out movements.
+- Sale item prices are taken from the product's stored selling price at the time of the sale.
+- Purchase item prices are supplied when recording the purchase.
+- Sales check available stock inside a database transaction. If an item cannot be fulfilled, the transaction is rolled back so partial stock changes are not saved.
+
+## Project Structure
+
+```text
+app/
+  Http/
+    Controllers/   # Application request handling and business logic
+    Requests/      # Form Request validation
+  Models/          # Eloquent models and relationships
+  Http/Middleware/ # Role-based access middleware
+
+database/
+  migrations/      # Database schema
+  seeders/         # Demo data
+
+resources/
+  views/            # Blade pages and layouts
+  css/
+  js/
+
+routes/
+  web.php           # Web routes
+```
+
+## Security Notes
+
+- Never commit your local `.env` file or real credentials.
+- Keep `APP_DEBUG=false` in production.
+- Replace the demo administrator password before using the application beyond local testing.
+- Configure database credentials and other environment-specific settings for your own machine.
+
+## Author
+
+**Modather Ahmed**
+
+GitHub: [@modatherahmed-1](https://github.com/modatherahmed-1)

@@ -31,9 +31,9 @@ class AuthController extends Controller
         );
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
+            $request->session()->regenerate();  // Create Session ID
 
-            return redirect()->intended(route('products.index'))->with('success', 'تم تسجيل الدخول بنجاح.');
+            return redirect()->intended(route('dashboard'))->with('success', 'تم تسجيل الدخول بنجاح.');
         }
 
         return back()->withInput($request->only('email', 'remember'))->withErrors(['email' => 'بيانات الدخول غير صحيحة.',]);
@@ -72,9 +72,9 @@ class AuthController extends Controller
         ]);
 
         Auth::login($user);
-        $request->session()->regenerate();
+        $request->session()->regenerate();   // Update Session ID
 
-        return redirect()->route('products.index')
+        return redirect()->route('dashboard.index')
             ->with('success', 'تم إنشاء الحساب وتسجيل الدخول بنجاح.');
     }
 
@@ -82,8 +82,8 @@ class AuthController extends Controller
     {
         Auth::logout();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $request->session()->invalidate();  // Cancel Session
+        $request->session()->regenerateToken();  // Create New CSRF Token
 
         return redirect('/')
             ->with('success', 'تم تسجيل الخروج بنجاح.');

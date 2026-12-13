@@ -75,10 +75,11 @@
                class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('purchases.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
                 المشتريات
             </a>
-            <a href="{{ route('employees.create') }}"
-   class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('employees.create') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
-    إضافة موظف
-</a>
+
+            <a href="{{ route('employees.index') }}"
+               class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('employees.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+                الموظفون
+            </a>
 
         @endif
 

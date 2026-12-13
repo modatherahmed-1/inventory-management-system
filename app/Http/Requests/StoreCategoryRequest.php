@@ -22,9 +22,9 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'name.required' => 'اسم التصنيف مطلوب.',
-            'name.string'   => 'اسم التصنيف يجب أن يكون نصاً.',
-            'name.max'      => 'اسم التصنيف يجب ألا يتجاوز 255 حرفاً.',
-            'name.unique'   => 'هذا التصنيف موجود بالفعل.',
+            'name.string' => 'اسم التصنيف يجب أن يكون نصاً.',
+            'name.max' => 'اسم التصنيف يجب ألا يتجاوز 255 حرفاً.',
+            'name.unique' => 'هذا التصنيف موجود بالفعل.',
         ];
     }
 }

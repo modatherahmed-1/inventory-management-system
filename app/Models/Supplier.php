@@ -12,28 +12,29 @@ class Supplier extends Model
     use HasFactory,HasUuids,SoftDeletes;
 
     protected $table = 'suppliers';
-    protected $keyType = "string";
+
+    protected $keyType = 'string';
+
     public $incrementing = false;
 
     protected $fillable = [
-       'name',
-       'email',
-       'phone',
-       'address',
+        'name',
+        'email',
+        'phone',
+        'address',
     ];
-    
+
     protected function casts()
     {
         return [
-            'created_at'  => 'datetime',
-            'updated_at'  => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
             'deleted_at' => 'datetime',
-        ]; 
+        ];
     }
 
     public function purchase()
     {
         return $this->hasMany(Purchase::class, 'supplier_id', 'id');
     }
-    
 }

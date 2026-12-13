@@ -9,24 +9,26 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-     use HasFactory,HasUuids,SoftDeletes;
+    use HasFactory,HasUuids,SoftDeletes;
 
     protected $table = 'products';
-    protected $keyType = "string";
+
+    protected $keyType = 'string';
+
     public $incrementing = false;
 
     protected $fillable = [
-       'name',
-       'sku',
-       'description',
-       'image',
-       'purchase_price',
-       'selling_price',
-       'current_stock',
-       'minimum_stock',
-       'category_id',
+        'name',
+        'sku',
+        'description',
+        'image',
+        'purchase_price',
+        'selling_price',
+        'current_stock',
+        'minimum_stock',
+        'category_id',
     ];
-    
+
     protected $dates = [
         'created_at',
         'updated_at',
@@ -36,8 +38,8 @@ class Product extends Model
     protected function casts()
     {
         return [
-            'created_at'  => 'datetime',
-            'updated_at'  => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
             'deleted_at' => 'datetime',
         ];
     }
@@ -47,19 +49,18 @@ class Product extends Model
         return $this->hasMany(PurchaseItem::class, 'product_id', 'id');
     }
 
-     public function sale_item()
+    public function sale_item()
     {
         return $this->hasMany(SaleItem::class, 'product_id', 'id');
     }
 
-     public function stock_movement()
+    public function stock_movement()
     {
         return $this->hasMany(StockMovement::class, 'product_id', 'id');
     }
 
     public function category()
-{
-    return $this->belongsTo(Category::class, 'category_id', 'id');
-}
-
+    {
+        return $this->belongsTo(Category::class, 'category_id', 'id');
+    }
 }

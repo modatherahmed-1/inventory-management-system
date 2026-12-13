@@ -22,12 +22,12 @@ class DashboardController extends Controller
         $outOfStock = Product::where('current_stock', '<=', 0)->count();
 
         // 3. Low Stock Products
-       $lowStockItemsCount = Product::whereColumn('current_stock','<=','minimum_stock')->count();
+        $lowStockItemsCount = Product::whereColumn('current_stock', '<=', 'minimum_stock')->count();
 
-    $lowStockProducts = Product::whereColumn('current_stock','<=','minimum_stock')
-    ->orderBy('current_stock')
-    ->take(5)
-    ->get();
+        $lowStockProducts = Product::whereColumn('current_stock', '<=', 'minimum_stock')
+            ->orderBy('current_stock')
+            ->take(5)
+            ->get();
 
         // 4. Today's Sales and Purchases
         $today = Carbon::today();
@@ -42,12 +42,12 @@ class DashboardController extends Controller
         $weeklySales = [];
         $weeklyRevenue = 0;
 
-        // Chart 
+        // Chart
         for ($i = 6; $i >= 0; $i--) {
 
-            $day = Carbon::today()->subDays($i);   // طرح عدد الايام من  تاريخ اليوم 
+            $day = Carbon::today()->subDays($i);   // طرح عدد الايام من  تاريخ اليوم
 
-            $dayValue = Sale::whereDate('created_at', $day) ->sum('total_amount');
+            $dayValue = Sale::whereDate('created_at', $day)->sum('total_amount');
 
             $weeklyRevenue += $dayValue;
 
@@ -63,7 +63,7 @@ class DashboardController extends Controller
             ->get()
             ->map(function ($sale) {
                 return [
-                    'title' => 'بيع #' . $sale->id, 
+                    'title' => 'بيع #'.$sale->id,
                     'subtitle' => $sale->customer?->name ?? 'عميل نقدي',
                     'amount' => (float) $sale->total_amount,
                     'created_at' => $sale->created_at,
@@ -71,11 +71,11 @@ class DashboardController extends Controller
             });
 
         $purchases = Purchase::with('supplier')->latest()
-        ->take(3)
-        ->get()
-        ->map(function ($purchase) {
+            ->take(3)
+            ->get()
+            ->map(function ($purchase) {
                 return [
-                    'title' => 'شراء #' . $purchase->id,
+                    'title' => 'شراء #'.$purchase->id,
                     'subtitle' => $purchase->supplier?->name ?? 'مورد',
                     'amount' => (float) $purchase->total_amount,
                     'created_at' => $purchase->created_at,
@@ -83,9 +83,9 @@ class DashboardController extends Controller
             });
 
         $recentTransactions = $sales->concat($purchases)
-        ->sortByDesc('created_at')  // From newest to oldest
-        ->take(4)
-        ->values();
+            ->sortByDesc('created_at')  // From newest to oldest
+            ->take(4)
+            ->values();
 
         // 7. Return Dashboard View
         return view('dashboard', [

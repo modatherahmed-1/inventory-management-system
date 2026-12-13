@@ -2,11 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreStockMovementRequest;
-use App\Models\Product;
 use App\Models\StockMovement;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 
 class StockMovementController extends Controller
 {
@@ -19,7 +15,6 @@ class StockMovementController extends Controller
         return view('stock-movements.index', compact('stock_movements'));
     }
 
-    
     public function show(string $id)
     {
         $stock_movement = StockMovement::with(['product', 'user'])

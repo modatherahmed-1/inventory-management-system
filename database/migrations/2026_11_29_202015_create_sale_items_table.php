@@ -14,20 +14,16 @@ return new class extends Migration
         Schema::create('sale_items', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->integer('quantity')->default(1);
-            $table->decimal('unit_price' , 10 ,2);
-            $table->decimal('subtotal' , 10 ,2);
+            $table->decimal('unit_price', 10, 2);
+            $table->decimal('subtotal', 10, 2);
             $table->timestamps();
             $table->softDeletes();
 
-
-            
-              $table->uuid('sale_id');
+            $table->uuid('sale_id');
             $table->foreign('sale_id')->references('id')->on('sales')->cascadeOnDelete();
 
-            
-              $table->uuid('product_id');
+            $table->uuid('product_id');
             $table->foreign('product_id')->references('id')->on('products')->cascadeOnDelete();
-
 
         });
     }

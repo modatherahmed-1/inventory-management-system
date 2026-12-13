@@ -9,19 +9,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Customer extends Model
 {
-      use HasFactory,HasUuids,SoftDeletes;
+    use HasFactory,HasUuids,SoftDeletes;
 
     protected $table = 'customers';
-    protected $keyType = "string";
+
+    protected $keyType = 'string';
+
     public $incrementing = false;
 
     protected $fillable = [
-       'name',
-       'email',
-       'address',
-       'phone',
+        'name',
+        'email',
+        'address',
+        'phone',
     ];
-    
+
     protected $dates = [
         'created_at',
         'updated_at',
@@ -31,8 +33,8 @@ class Customer extends Model
     protected function casts()
     {
         return [
-            'created_at'  => 'datetime',
-            'updated_at'  => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
             'deleted_at' => 'datetime',
         ];
     }
@@ -41,5 +43,4 @@ class Customer extends Model
     {
         return $this->hasMany(Sale::class, 'customer_id', 'id');
     }
-    
 }

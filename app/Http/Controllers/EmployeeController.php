@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEmployeeRequest;
@@ -7,12 +8,12 @@ use App\Models\User;
 
 class EmployeeController extends Controller
 {
-   public function index()
-{
-    $employees = User::where('role', 'employee')->where('is_active', true)->latest()->paginate(10);
+    public function index()
+    {
+        $employees = User::where('role', 'employee')->where('is_active', true)->latest()->paginate(10);
 
-    return view('employees.index', compact('employees'));
-}
+        return view('employees.index', compact('employees'));
+    }
 
     public function create()
     {
@@ -47,37 +48,38 @@ class EmployeeController extends Controller
 
         $validated = $request->validated();
 
-           if (empty($validated['password'])) {
-           unset($validated['password']);
-           }
+        if (empty($validated['password'])) {
+            unset($validated['password']);
+        }
 
         $employee->update($validated);
 
         return redirect()->route('employees.index')->with('success', 'تم تحديث بيانات الموظف بنجاح.');
     }
 
-   public function destroy(User $employee)
-{
-    abort_if($employee->role !== 'employee', 404);
+    public function destroy(User $employee)
+    {
+        abort_if($employee->role !== 'employee', 404);
 
-    $employee->update(['is_active' => false,]);
+        $employee->update(['is_active' => false]);
 
-    return redirect()->route('employees.index')->with('success', 'تم نقل الموظف إلى الأرشيف بنجاح.');
-}
-      public function archived()
-{
-    $employees = User::where('role', 'employee')->where('is_active', false)->latest()->paginate(10);
+        return redirect()->route('employees.index')->with('success', 'تم نقل الموظف إلى الأرشيف بنجاح.');
+    }
 
-    return view('employees.archived', compact('employees'));
-}
+    public function archived()
+    {
+        $employees = User::where('role', 'employee')->where('is_active', false)->latest()->paginate(10);
 
-public function restore(User $employee)
-{
-    abort_if($employee->role !== 'employee', 404);
+        return view('employees.archived', compact('employees'));
+    }
 
-    $employee->update(['is_active' => true,]);
+    public function restore(User $employee)
+    {
+        abort_if($employee->role !== 'employee', 404);
 
-    return redirect()->route('employees.archived')->with('success', 'تم استعادة حساب الموظف بنجاح.');
+        $employee->update(['is_active' => true]);
+
+        return redirect()->route('employees.archived')->with('success', 'تم استعادة حساب الموظف بنجاح.');
 
     }
 }

@@ -7,7 +7,7 @@ use App\Http\Requests\UpdateProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\StockMovement;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -15,7 +15,7 @@ class ProductController extends Controller
     {
         $products = Product::with('category')->latest()->paginate(10);
 
-       return view('products.index', compact('products'));
+        return view('products.index', compact('products'));
     }
 
     public function create()
@@ -25,34 +25,34 @@ class ProductController extends Controller
         return view('products.create', compact('categories'));
     }
 
-   public function store(StoreProductRequest $request)
-{
-    $validated = $request->validated();
+    public function store(StoreProductRequest $request)
+    {
+        $validated = $request->validated();
 
-    DB::transaction(function () use ($validated) {
+        DB::transaction(function () use ($validated) {
 
-        $product = Product::create($validated);
+            $product = Product::create($validated);
 
-        if ($product->current_stock > 0) {
-            StockMovement::create([
-                'product_id' => $product->id,
-                'user_id' => auth()->id(),
-                'type' => 'in',
-                'quantity' => $product->current_stock,
-                'reference_type' => 'opening_balance',
-                'reference_id' => null,
-                'notes' => 'رصيد افتتاحي عند إضافة المنتج.',
-            ]);
-        }
+            if ($product->current_stock > 0) {
+                StockMovement::create([
+                    'product_id' => $product->id,
+                    'user_id' => auth()->id(),
+                    'type' => 'in',
+                    'quantity' => $product->current_stock,
+                    'reference_type' => 'opening_balance',
+                    'reference_id' => null,
+                    'notes' => 'رصيد افتتاحي عند إضافة المنتج.',
+                ]);
+            }
 
-    });
+        });
 
-    return redirect()
-        ->route('products.index')
-        ->with('success', 'تم إضافة المنتج بنجاح.');
-}
+        return redirect()
+            ->route('products.index')
+            ->with('success', 'تم إضافة المنتج بنجاح.');
+    }
 
-    public function show(string $id)  
+    public function show(string $id)
     {
         $product = Product::findOrFail($id);
         $product->load('category');
@@ -68,21 +68,21 @@ class ProductController extends Controller
         return view('products.edit', compact('product', 'categories'));
     }
 
-   public function update(UpdateProductRequest $request, string $id)
-{
-    $product = Product::findOrFail($id);
-    $product->update($request->validated());
+    public function update(UpdateProductRequest $request, string $id)
+    {
+        $product = Product::findOrFail($id);
+        $product->update($request->validated());
 
-    return redirect()->route('products.index')->with('success', 'تم تحديث المنتج بنجاح.');
-}
+        return redirect()->route('products.index')->with('success', 'تم تحديث المنتج بنجاح.');
+    }
 
     public function destroy(string $id)
-{
-    $product = Product::findOrFail($id);
-    $product->delete();
+    {
+        $product = Product::findOrFail($id);
+        $product->delete();
 
-    return redirect()->route('products.index')->with('success', 'تم أرشفة المنتج بنجاح.');
-}
+        return redirect()->route('products.index')->with('success', 'تم أرشفة المنتج بنجاح.');
+    }
 
     public function archived()
     {

@@ -14,15 +14,15 @@ return new class extends Migration
         Schema::create('purchase_items', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->integer('quantity');
-            $table->decimal('unit_price' ,10 ,2);
-            $table->decimal('subtotal' , 10 ,2);
+            $table->decimal('unit_price', 10, 2);
+            $table->decimal('subtotal', 10, 2);
             $table->timestamps();
             $table->softDeletes();
 
-             $table->uuid('purchase_id');
+            $table->uuid('purchase_id');
             $table->foreign('purchase_id')->references('id')->on('purchases')->cascadeOnDelete();
 
-             $table->uuid('product_id');
+            $table->uuid('product_id');
             $table->foreign('product_id')->references('id')->on('products')->cascadeOnDelete();
         });
     }

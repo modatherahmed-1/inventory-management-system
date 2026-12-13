@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,7 @@ class InventoryController extends Controller
             });
         }
 
-        // Filter 
+        // Filter
         if ($request->status === 'available') {
             $query->whereColumn('current_stock', '>', 'minimum_stock');
 
@@ -38,7 +39,7 @@ class InventoryController extends Controller
         // Statistics
         $totalProducts = Product::count();
 
-        $availableProducts = Product::whereColumn('current_stock','>','minimum_stock')->count();
+        $availableProducts = Product::whereColumn('current_stock', '>', 'minimum_stock')->count();
 
         $lowStockProducts = Product::where('current_stock', '>', 0)
             ->whereColumn('current_stock', '<=', 'minimum_stock')
@@ -46,6 +47,6 @@ class InventoryController extends Controller
 
         $outOfStockProducts = Product::where('current_stock', '<=', 0)->count();
 
-        return view('inventory.index', compact('products','totalProducts','availableProducts','lowStockProducts','outOfStockProducts'));
+        return view('inventory.index', compact('products', 'totalProducts', 'availableProducts', 'lowStockProducts', 'outOfStockProducts'));
     }
 }

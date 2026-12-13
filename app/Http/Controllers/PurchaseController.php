@@ -45,7 +45,7 @@ class PurchaseController extends Controller
             foreach ($validated['products'] as $item) {
 
                 $product = Product::whereKey($item['product_id']) // Search For Primary key
-                    ->lockForUpdate() // Pessimistic Lock 
+                    ->lockForUpdate() // Pessimistic Lock
                     ->firstOrFail();
 
                 $subtotal = $item['quantity'] * $item['unit_price'];

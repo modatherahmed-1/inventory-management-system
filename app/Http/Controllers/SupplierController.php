@@ -30,11 +30,11 @@ class SupplierController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(StoreSupplierRequest $request)
-{
-    Supplier::create($request->validated());
+    {
+        Supplier::create($request->validated());
 
-    return redirect()->route('suppliers.index')->with('success', 'تم إضافة المورد بنجاح.');
-}
+        return redirect()->route('suppliers.index')->with('success', 'تم إضافة المورد بنجاح.');
+    }
 
     /**
      * Display the specified resource.
@@ -60,12 +60,12 @@ class SupplierController extends Controller
      * Update the specified resource in storage.
      */
     public function update(UpdateSupplierRequest $request, string $id)
-{
-    $supplier = Supplier::findOrFail($id);
-    $supplier->update($request->validated());
+    {
+        $supplier = Supplier::findOrFail($id);
+        $supplier->update($request->validated());
 
-    return redirect()->route('suppliers.index')->with('success', 'تم تحديث بيانات المورد بنجاح.');
-}
+        return redirect()->route('suppliers.index')->with('success', 'تم تحديث بيانات المورد بنجاح.');
+    }
 
     /**
      * Remove the specified resource from storage.
@@ -77,7 +77,8 @@ class SupplierController extends Controller
 
         return redirect()->route('suppliers.index')->with('success', 'تم حذف المورد بنجاح.');
     }
-     public function archived()
+
+    public function archived()
     {
         $suppliers = Supplier::onlyTrashed()->latest()->paginate(10);
 

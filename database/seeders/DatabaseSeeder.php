@@ -27,8 +27,8 @@ class DatabaseSeeder extends Seeder
             ]
         );
         $admin->forceFill([
-             'role' => 'admin',
-               ])->save();
+            'role' => 'admin',
+        ])->save();
 
         $data = json_decode(file_get_contents(database_path('data/warehouse_data.json')), true);
 

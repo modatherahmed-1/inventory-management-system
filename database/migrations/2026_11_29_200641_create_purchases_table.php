@@ -13,15 +13,15 @@ return new class extends Migration
     {
         Schema::create('purchases', function (Blueprint $table) {
             $table->uuid('id')->primary();
-            $table->decimal('total_amount' , 10 , 2);
+            $table->decimal('total_amount', 10, 2);
             $table->string('status')->default('pending');
             $table->timestamps();
             $table->softDeletes();
- 
-           $table->uuid('supplier_id');
+
+            $table->uuid('supplier_id');
             $table->foreign('supplier_id')->references('id')->on('suppliers')->restrictOnDelete();
 
-          $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
 
         });
     }

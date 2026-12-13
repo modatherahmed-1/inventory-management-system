@@ -14,8 +14,8 @@ class StoreEmployeeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
@@ -23,17 +23,17 @@ class StoreEmployeeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'name.required'      => 'اسم الموظف مطلوب.',
-            'name.string'        => 'اسم الموظف يجب أن يكون نصًا.',
-            'name.max'           => 'اسم الموظف يجب ألا يتجاوز 255 حرفًا.',
+            'name.required' => 'اسم الموظف مطلوب.',
+            'name.string' => 'اسم الموظف يجب أن يكون نصًا.',
+            'name.max' => 'اسم الموظف يجب ألا يتجاوز 255 حرفًا.',
 
-            'email.required'     => 'البريد الإلكتروني مطلوب.',
-            'email.email'        => 'يرجى إدخال بريد إلكتروني صحيح.',
-            'email.max'          => 'البريد الإلكتروني يجب ألا يتجاوز 255 حرفًا.',
-            'email.unique'       => 'هذا البريد الإلكتروني مستخدم بالفعل.',
+            'email.required' => 'البريد الإلكتروني مطلوب.',
+            'email.email' => 'يرجى إدخال بريد إلكتروني صحيح.',
+            'email.max' => 'البريد الإلكتروني يجب ألا يتجاوز 255 حرفًا.',
+            'email.unique' => 'هذا البريد الإلكتروني مستخدم بالفعل.',
 
-            'password.required'  => 'كلمة المرور مطلوبة.',
-            'password.min'       => 'كلمة المرور يجب ألا تقل عن 8 أحرف.',
+            'password.required' => 'كلمة المرور مطلوبة.',
+            'password.min' => 'كلمة المرور يجب ألا تقل عن 8 أحرف.',
             'password.confirmed' => 'تأكيد كلمة المرور غير مطابق.',
         ];
     }

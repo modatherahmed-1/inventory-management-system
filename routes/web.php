@@ -13,12 +13,10 @@ use App\Http\Controllers\StockMovementController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
-
 // Welcome
 Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
-
 
 // Guest Routes
 Route::middleware('guest')->group(function () {
@@ -29,38 +27,31 @@ Route::middleware('guest')->group(function () {
 
 });
 
-
 // Authenticated Routes
 Route::middleware('auth')->group(function () {
 
     // Authentication
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
-
 
     // Inventory - Both Admin & Employee
     Route::get('/inventory', [InventoryController::class, 'index'])
         ->name('inventory.index');
 
-
     // Sales - Both Admin & Employee
     Route::resource('sales', SaleController::class)
         ->only(['index', 'create', 'store', 'show']);
-
 
     // Stock Movements - Both Admin & Employee
     Route::resource('stock-movements', StockMovementController::class)
         ->only(['index', 'show']);
 
-
     // Customers - Both Admin & Employee (Create & Store Only)
     Route::resource('customers', CustomerController::class)
         ->only(['create', 'store']);
-
 
     // Admin Only Routes
     Route::middleware('role:admin')->group(function () {
@@ -74,7 +65,6 @@ Route::middleware('auth')->group(function () {
 
         Route::resource('categories', CategoryController::class);
 
-
         // Products Management
         Route::get('/products/archived', [ProductController::class, 'archived'])
             ->name('products.archived');
@@ -85,7 +75,6 @@ Route::middleware('auth')->group(function () {
         Route::resource('products', ProductController::class)
             ->only(['create', 'store', 'edit', 'update', 'destroy']);
 
-
         // Suppliers
         Route::get('/suppliers/archived', [SupplierController::class, 'archived'])
             ->name('suppliers.archived');
@@ -94,7 +83,6 @@ Route::middleware('auth')->group(function () {
             ->name('suppliers.restore');
 
         Route::resource('suppliers', SupplierController::class);
-
 
         // Customers
         Route::get('/customers/archived', [CustomerController::class, 'archived'])
@@ -106,12 +94,11 @@ Route::middleware('auth')->group(function () {
         Route::resource('customers', CustomerController::class)
             ->only(['index', 'show', 'edit', 'update', 'destroy']);
 
-
         // Purchases
         Route::resource('purchases', PurchaseController::class)
             ->only(['index', 'create', 'store', 'show']);
 
-        //Employees
+        // Employees
         Route::get('/employees/archived', [EmployeeController::class, 'archived'])
             ->name('employees.archived');
 

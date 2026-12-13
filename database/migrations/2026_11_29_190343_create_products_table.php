@@ -24,9 +24,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-
-
-            //Relationships
+            // Relationships
             $table->uuid('category_id');
             $table->foreign('category_id')->references('id')->on('categories')->cascadeOnDelete();
         });

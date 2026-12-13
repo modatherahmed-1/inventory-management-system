@@ -15,13 +15,13 @@ class StoreSaleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'customer_id' => ['nullable','uuid',Rule::exists('customers', 'id')->whereNull('deleted_at'),],
+            'customer_id' => ['nullable', 'uuid', Rule::exists('customers', 'id')->whereNull('deleted_at')],
 
-            'products' => ['required','array','min:1',],
+            'products' => ['required', 'array', 'min:1'],
 
-            'products.*.product_id' => ['required','uuid','distinct',Rule::exists('products', 'id')->whereNull('deleted_at'),],
+            'products.*.product_id' => ['required', 'uuid', 'distinct', Rule::exists('products', 'id')->whereNull('deleted_at')],
 
-            'products.*.quantity' => ['required','integer','min:1',],
+            'products.*.quantity' => ['required', 'integer', 'min:1'],
         ];
     }
 
@@ -44,8 +44,6 @@ class StoreSaleRequest extends FormRequest
             'products.*.quantity.integer' => 'الكمية يجب أن تكون عددًا صحيحًا.',
             'products.*.quantity.min' => 'الكمية يجب أن تكون واحدًا على الأقل.',
 
-            'products.*.unit_price.required' => 'يجب تحديد سعر الوحدة.',
-            'products.*.unit_price.numeric' => 'سعر الوحدة يجب أن يكون رقمًا.',
         ];
     }
 }

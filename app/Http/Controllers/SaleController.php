@@ -8,8 +8,7 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use App\Models\StockMovement;
-use DB;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class SaleController extends Controller
@@ -19,11 +18,11 @@ class SaleController extends Controller
      */
     public function index()
     {
-       $sales = Sale::with(['customer', 'user'])
-        ->latest()
-        ->paginate(10);
+        $sales = Sale::with(['customer', 'user'])
+            ->latest()
+            ->paginate(10);
 
-    return view('sales.index', compact('sales'));
+        return view('sales.index', compact('sales'));
     }
 
     /**
@@ -33,10 +32,11 @@ class SaleController extends Controller
     {
         $customers = Customer::orderBy('name')->get();
         $products = Product::orderBy('name')->get();
+
         return view('sales.create', compact('customers', 'products'));
     }
 
-     public function store(StoreSaleRequest $request)
+    public function store(StoreSaleRequest $request)
     {
         $validated = $request->validated();
 
@@ -97,13 +97,10 @@ class SaleController extends Controller
         return redirect()->route('sales.index')->with('success', 'تم إضافة فاتورة البيع بنجاح.');
     }
 
-   
     public function show(string $id)
     {
-      $sale = Sale::with(['customer', 'user', 'saleItem.product'])->findOrFail($id);
+        $sale = Sale::with(['customer', 'user', 'saleItem.product'])->findOrFail($id);
 
         return view('sales.show', compact('sale'));
     }
-
-   
 }

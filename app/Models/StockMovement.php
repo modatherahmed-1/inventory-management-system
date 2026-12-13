@@ -9,22 +9,24 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class StockMovement extends Model
 {
-      use HasFactory,HasUuids,SoftDeletes;
+    use HasFactory,HasUuids,SoftDeletes;
 
     protected $table = 'stock_movements';
-    protected $keyType = "string";
+
+    protected $keyType = 'string';
+
     public $incrementing = false;
 
     protected $fillable = [
-       'type',
-       'quantity',
-       'reference_type',
-       'reference_id',
-       'notes',
-       'product_id',
-       'user_id',
+        'type',
+        'quantity',
+        'reference_type',
+        'reference_id',
+        'notes',
+        'product_id',
+        'user_id',
     ];
-    
+
     protected $dates = [
         'created_at',
         'updated_at',
@@ -34,8 +36,8 @@ class StockMovement extends Model
     protected function casts()
     {
         return [
-            'created_at'  => 'datetime',
-            'updated_at'  => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
             'deleted_at' => 'datetime',
         ];
     }
@@ -45,9 +47,9 @@ class StockMovement extends Model
         return $this->belongsTo(Product::class, 'product_id', 'id');
     }
 
-     public function user()
+    public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
-        
+
     }
 }

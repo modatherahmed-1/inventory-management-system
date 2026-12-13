@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PurchaseController;
@@ -25,10 +26,6 @@ Route::middleware('guest')->group(function () {
     // Login
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-
-    // Register
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
 
 });
 
@@ -114,8 +111,17 @@ Route::middleware('auth')->group(function () {
         Route::resource('purchases', PurchaseController::class)
             ->only(['index', 'create', 'store', 'show']);
 
-    });
+        //Employees
+        Route::get('/employees/archived', [EmployeeController::class, 'archived'])
+            ->name('employees.archived');
 
+        Route::patch('/employees/{employee}/restore', [EmployeeController::class, 'restore'])
+            ->name('employees.restore');
+
+        Route::resource('employees', EmployeeController::class)
+            ->except(['show']);
+
+    });
 
     // Products - Both Admin & Employee
     Route::resource('products', ProductController::class)

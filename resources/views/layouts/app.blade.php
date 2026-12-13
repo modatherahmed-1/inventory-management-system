@@ -75,6 +75,10 @@
                class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('purchases.*') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
                 المشتريات
             </a>
+            <a href="{{ route('employees.create') }}"
+   class="rounded-xl px-3 py-2 text-sm font-medium transition {{ request()->routeIs('employees.create') ? 'bg-neutral-900 text-white' : 'text-neutral-400 hover:bg-neutral-950 hover:text-white' }}">
+    إضافة موظف
+</a>
 
         @endif
 
@@ -191,18 +195,10 @@
     </x-dropdown>
 
 @else
-
     <a href="{{ route('login') }}"
        class="rounded-xl border border-neutral-800 bg-neutral-950 px-4 py-2 text-sm font-medium text-neutral-200 transition hover:border-neutral-700 hover:bg-neutral-900">
         تسجيل الدخول
     </a>
-
-    <a href="{{ route('register') }}">
-        <x-primary-button class="py-2 text-xs">
-            إنشاء حساب
-        </x-primary-button>
-    </a>
-
 @endauth
 
             </div>

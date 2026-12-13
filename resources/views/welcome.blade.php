@@ -36,11 +36,6 @@
                                 تسجيل الدخول
                             </x-primary-button>
                         </a>
-                        <a href="{{ route('register') }}">
-                            <x-secondary-button>
-                                إنشاء حساب جديد
-                            </x-secondary-button>
-                        </a>
                     @endauth
                 </div>
             </div>

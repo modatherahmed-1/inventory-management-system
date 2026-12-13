@@ -72,13 +72,6 @@
                     دخول
                 </x-primary-button>
             </form>
-
-            <div class="mt-6 border-t border-neutral-900 pt-5 text-center text-sm text-neutral-400">
-                ليس لديك حساب؟
-                <a href="{{ route('register') }}" class="font-semibold text-indigo-400 hover:text-indigo-300">
-                    إنشاء حساب جديد
-                </a>
-            </div>
         </div>
     </div>
 @endsection
